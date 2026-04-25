@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Беляев Роман | Python Developer</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: #111111;
+            --accent: #3b82f6; /* Элегантный синий */
+            --accent-grad: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Фоновые сферы для глубины */
+        .blob {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            filter: blur(150px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.15;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Hero Section */
+        header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .badge {
+            background: var(--accent-grad);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff 40%, #71717a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Projects */
+        .section-label {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid #222;
+            padding: 40px;
+            border-radius: 24px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .project-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: var(--text-dim);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            background: #1a1a1a;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            color: #eee;
+            border: 1px solid #333;
+        }
+
+        /* Skills */
+        .skills-wrap {
+            margin-top: 100px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid #222;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-chip {
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 10px 20px;
+            background: #000;
+            border-radius: 12px;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+
+        .skill-chip:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* Contact */
+        .contact-section {
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 40px;
+            background: var(--accent-grad);
+            color: white;
+            border-radius: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .socials {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .socials a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .socials a:hover { color: #fff; }
+
+        @media (max-width: 768px) {
+            .projects-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob"></div>
+
+    <div class="container">
+        <header>
+            <div class="badge">Доступен для новых проектов</div>
+            <h1>Беляев Роман</h1>
+            <p class="hero-desc">Python-разработчик с 3-летним стажем. Создаю сложные бэкенд-системы на PostgreSQL и Docker, превращая идеи в эффективный код.</p>
+        </header>
+
+        <span class="section-label">Избранные проекты</span>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div>
+                    <h3>NeuroStream API</h3>
+                    <p>Высоконагруженный API для обработки нейросетевых данных. Реализовал асинхронную очередь задач и оптимизировал хранилище PostgreSQL.</p>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">Redis</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>TradeSentinel</h3>
+                    <p>Мощная система мониторинга рынков в реальном времени. Полная контейнеризация через Docker и автоматизированный деплой.</p>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">Asyncio</span>
+                    <span class="tech-tag">Python</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="skills-wrap">
+            <span class="section-label" style="margin-bottom: 20px;">Мой Стек</span>
+            <div class="skills-list">
+                <div class="skill-chip">Python Expert</div>
+                <div class="skill-chip">PostgreSQL</div>
+                <div class="skill-chip">Docker</div>
+                <div class="skill-chip">FastAPI</div>
+                <div class="skill-chip">CI/CD</div>
+                <div class="skill-chip">Redis</div>
+                <div class="skill-chip">Linux</div>
+            </div>
+        </div>
+
+        <section class="contact-section">
+            <span class="section-label">Связь</span>
+            <h2 style="font-size: 2.5rem; margin-bottom: 30px;">Готовы собрать что-то крутое?</h2>
+            <a href="https://github.com" class="cta-button">Перейти в GitHub</a>
+            
+            <div class="socials">
+                <a href="https://github.com">GitHub</a>
+                <a href="#">Telegram</a>
+                <a href="mailto:work@example.com">Email</a>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
